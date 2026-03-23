@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://cyj50xlwlrekh"]
+
+[ext_resource type="PackedScene" uid="uid://ciqrpd5675boy" path="res://Scenes/player/player.tscn" id="1_n3mtc"]
+[ext_resource type="Texture2D" uid="uid://bqd7syiwanai8" path="res://Assets/dron_base/Gemini_Generated_Image_tnnr1utnnr1utnnr.png" id="2_ug4ku"]
+[ext_resource type="PackedScene" uid="uid://dxkji7yxoyqu5" path="res://Assets/bed/sci-fi_lab_machine (1).glb" id="3_cwvc3"]
+[ext_resource type="PackedScene" uid="uid://dij33ke07vxbm" path="res://Scenes/nexus/helice.scn" id="4_1310i"]
+[ext_resource type="Shader" uid="uid://bhkmg1tve20ed" path="res://Scenes/nexus/NEXUS_SKY.gdshader" id="4_iysrb"]
+[ext_resource type="PackedScene" uid="uid://df721wj7bt33l" path="res://led_pixel_tube_stage_light.glb" id="6_cwvc3"]
+[ext_resource type="PackedScene" uid="uid://b6rn6abtsh8h8" path="res://Scenes/nexus/domo.scn" id="6_frppo"]
+[ext_resource type="PackedScene" uid="uid://dplg2wj84tte4" path="res://Assets/TV/modern_smart_tv_led_television_3d_model (1).glb" id="7_1310i"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cwvc3"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1310i"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_cwvc3")
+seamless = true
+invert = true
+seamless_blend_skirt = 1.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_bqxmi"]
+frequency = 0.05
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cwvc3"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_bqxmi")
+seamless = true
+invert = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bqxmi"]
+shader = ExtResource("4_iysrb")
+shader_parameter/sky_color = Color(0.11358895, 0.11269764, 0.23813519, 1)
+shader_parameter/horizon_color = Color(0.0554877, 0.10355001, 0.09457473, 1)
+shader_parameter/stars_sharpness = 0.10000000475
+shader_parameter/stars_scale = 0.60000002524012
+shader_parameter/stars_density = 0.30000001099011997
+shader_parameter/stars_brightness = 8.00000037674012
+shader_parameter/mw_core_color = Color(0.16862746, 0.2784314, 0.40392157, 1)
+shader_parameter/mw_edge_color = Color(0.31596333, 0.25914812, 0.21370104, 1)
+shader_parameter/mw_dust_color = Color(0.1, 0.05, 0.02, 1)
+shader_parameter/mw_intensity = 0.8870000421325
+shader_parameter/mw_angle = 1.2
+shader_parameter/mw_noise_tex = SubResource("NoiseTexture2D_cwvc3")
+shader_parameter/dust_noise_tex = SubResource("NoiseTexture2D_1310i")
+
+[sub_resource type="Sky" id="Sky_cwvc3"]
+sky_material = SubResource("ShaderMaterial_bqxmi")
+process_mode = 2
+radiance_size = 5
+
+[sub_resource type="Environment" id="Environment_1310i"]
+background_mode = 2
+background_energy_multiplier = 4.67
+sky = SubResource("Sky_cwvc3")
+sky_custom_fov = 20.0
+ambient_light_color = Color(0.34407577, 0.34407574, 0.34407574, 1)
+reflected_light_source = 2
+volumetric_fog_density = 0.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gfhcm"]
+height = 1.0
+radius = 15.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iysrb"]
+albedo_color = Color(0.08627451, 0.18039216, 0.2901961, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ug4ku"]
+material = SubResource("StandardMaterial3D_iysrb")
+top_radius = 16.0
+bottom_radius = 14.0
+height = 7.0
+radial_segments = 7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bqxmi"]
+transparency = 1
+albedo_texture = ExtResource("2_ug4ku")
+metallic = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_cwvc3"]
+size = Vector2(30, 30)
+center_offset = Vector3(0, 0.51, 0)
+orientation = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_frppo"]
+size = Vector3(10.00592, 4.9611816, 0.34240723)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_o7qbu"]
+viewport_path = NodePath("SubViewportContainer/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o7qbu"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_o7qbu")
+
+[sub_resource type="QuadMesh" id="QuadMesh_eilcy"]
+material = SubResource("StandardMaterial3D_o7qbu")
+size = Vector2(4, 2)
+
+[node name="NEXUS" type="Node3D" unique_id=1639167720]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=578501583]
+environment = SubResource("Environment_1310i")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1487420883]
+disable_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=219368414]
+shape = SubResource("CylinderShape3D_gfhcm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=878983927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+mesh = SubResource("CylinderMesh_ug4ku")
+skeleton = NodePath("")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Floor" unique_id=389285540]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.05071354, 0, 0.8859062)
+material_override = SubResource("StandardMaterial3D_bqxmi")
+mesh = SubResource("QuadMesh_cwvc3")
+
+[node name="Player" parent="." unique_id=1010032142 instance=ExtResource("1_n3mtc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6044874, 1.7134619, -0.5452118)
+
+[node name="Helice" parent="." unique_id=2112163092 instance=ExtResource("4_1310i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44867325, -8.280125, 1.6275826)
+
+[node name="TuboLaser" parent="." unique_id=836865628 instance=ExtResource("6_cwvc3")]
+transform = Transform3D(0.9998851, -0.012818193, -0.008094312, 0.012785908, 0.9999101, -0.0040271087, 0.008145216, 0.003923131, 0.9999591, -1.0523815, 2.0961928, -7.8338413)
+
+[node name="Domo" parent="." unique_id=202709927 instance=ExtResource("6_frppo")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0.09038448, -4.50981, 0.049586296)
+
+[node name="Bed" parent="." unique_id=958411439 instance=ExtResource("3_cwvc3")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -8.3192425, 0.501058, 1.374857)
+
+[node name="TV" parent="." unique_id=1990993033 instance=ExtResource("7_1310i")]
+transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0.15449393, 1.6382585, -10.200876)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="TV" unique_id=209494968]
+
+[node name="CollisionShapeTV" type="CollisionShape3D" parent="TV/StaticBody3D" unique_id=656133832]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.0006937906, 1.0157617, -0.010856628)
+shape = SubResource("BoxShape3D_frppo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TV" unique_id=779150370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0100642, 0.06671071)
+mesh = SubResource("QuadMesh_eilcy")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=868591081]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=770597865]
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1813137051]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Control" unique_id=475098853]
+layout_mode = 0
+offset_left = 632.0
+offset_top = 331.0
+offset_right = 1285.0
+offset_bottom = 651.0
+theme_override_font_sizes/font_size = 50
+text = "potito loco "

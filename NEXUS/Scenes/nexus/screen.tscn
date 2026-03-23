@@ -1,0 +1,242 @@
+[gd_scene format=3 uid="uid://cewk7lh8k8g63"]
+
+[ext_resource type="Texture2D" uid="uid://cukeayaaoquq8" path="res://Assets/ui/1876.png" id="1_7p3yu"]
+[ext_resource type="Script" uid="uid://dq6hgsumyj7m5" path="res://NEXUS/Scenes/nexus/screen.gd" id="1_gvbei"]
+[ext_resource type="Texture2D" uid="uid://70vc6gr1dnnb" path="res://Assets/ui/Group 22670.png" id="2_xdjmj"]
+[ext_resource type="Texture2D" uid="uid://3c0q2w315ymp" path="res://Assets/ui/Buttom.png" id="3_7mf4p"]
+[ext_resource type="VideoStream" uid="uid://bi1873af2b7rb" path="res://Assets/ui/PixVerse_V5.6_Image_Text_360P_Concepto_clave_d.ogv" id="3_wwj70"]
+[ext_resource type="Texture2D" uid="uid://74hna61ck7kc" path="res://GAMES/HBR/images/HBR.png" id="4_5s4wh"]
+[ext_resource type="Texture2D" uid="uid://dl1abrlwhisg8" path="res://Assets/ui/Arrow l2.png" id="4_62ihg"]
+[ext_resource type="Texture2D" uid="uid://cyg6wgy1fxt51" path="res://GAMES/HBR/images/HBR_icon.png" id="4_cr6rp"]
+[ext_resource type="Texture2D" uid="uid://d0hqdmpxyiu65" path="res://Assets/ui/Arrowr l1.png" id="5_g06vn"]
+[ext_resource type="Texture2D" uid="uid://cxd5r5ex5rvns" path="res://Assets/ui/Arrow r2.png" id="6_lukmk"]
+[ext_resource type="Texture2D" uid="uid://bgcsqnkw23ek7" path="res://Assets/ui/Arrow 1.png" id="7_qajty"]
+
+[node name="Control" type="Control" unique_id=415828141]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_gvbei")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=2003832101]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("3_wwj70")
+autoplay = true
+expand = true
+loop = true
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=1748503400]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_7p3yu")
+expand_mode = 3
+
+[node name="Creadores" type="TextureRect" parent="." unique_id=1711487056]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 248.0
+offset_top = 90.999985
+offset_right = -612.0
+offset_bottom = -182.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.48313898, 0.51533455)
+texture = ExtResource("2_xdjmj")
+
+[node name="Label2" type="Label" parent="Creadores" unique_id=834811117]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 91.07107
+offset_top = 77.6195
+offset_right = -99.590576
+offset_bottom = -628.4751
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "CREADORES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Creditos" type="Label" parent="Creadores" unique_id=1672990022]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 95.22466
+offset_top = 168.82242
+offset_right = -95.460266
+offset_bottom = -177.17761
+theme_override_font_sizes/font_size = 40
+text = "ARAYA GABRIEL - MUSICA
+CORTEGOSO MARTINA - MUSICA
+GIAMPORTONE JULIAN - DEVELOPER GODOT
+LUCENTINI AGUSTIN - DEVELOPER GODOT
+MARATTA GIANNI  - ARTISTA 3D
+MENDOZA EMILIA - ARTISTA 2D
+PEREZ MATIAS  - ARTISTA 3D
+VILLAFANE LORENZO - UX DESIGNER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Descripcion" type="TextureRect" parent="." unique_id=1415209062]
+layout_mode = 0
+offset_left = 227.0
+offset_top = 440.0
+offset_right = 1287.0
+offset_bottom = 1247.0
+scale = Vector2(0.52540934, 0.6492798)
+texture = ExtResource("2_xdjmj")
+
+[node name="Descripcion" type="Label" parent="Descripcion" unique_id=1002619643]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 97.06714
+offset_top = 84.70917
+offset_right = -108.36096
+offset_bottom = -155.50885
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 45
+text = "¿Imaginas correr carreras pero con pequeñas patitas?
+Has rodar esa burbuja alrededor de diferentes tampas.
+Choca, vuela y gana la carrera."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Game" type="TextureRect" parent="." unique_id=1751939500]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 724.0
+offset_top = 95.0
+offset_right = -136.0
+offset_bottom = -178.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9874535, 0.9874535)
+texture = ExtResource("2_xdjmj")
+
+[node name="Titulo" type="Label" parent="Game" unique_id=644469940]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.257935
+offset_top = 77.97833
+offset_right = -213.37787
+offset_bottom = -621.67487
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Hamster Bubble Racing"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Captura" type="TextureRect" parent="Game" unique_id=448232953]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.126
+anchor_top = 0.22100002
+anchor_right = 0.88100004
+anchor_bottom = 0.791
+offset_left = 7.2060547
+offset_top = 0.901886
+offset_right = 6.906067
+offset_bottom = 0.91186523
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_5s4wh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button" type="TextureButton" parent="." unique_id=1772148350]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1059.0
+offset_top = 681.0
+offset_right = -459.0
+offset_bottom = -265.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_7mf4p")
+
+[node name="Label" type="Label" parent="Button" unique_id=1890248055]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.055000003
+anchor_top = 0.104
+anchor_right = 0.94500005
+anchor_bottom = 0.813
+offset_left = -0.11000061
+offset_top = 0.06400013
+offset_right = 0.10998535
+offset_bottom = 0.057998657
+theme_override_font_sizes/font_size = 40
+text = "JUGAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icono" type="TextureRect" parent="." unique_id=1022017713]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1556.0
+offset_top = 96.0
+offset_right = -164.0
+offset_bottom = -784.0
+texture = ExtResource("4_cr6rp")
+expand_mode = 1
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=2027059635]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 767.0
+offset_top = 385.0
+offset_right = -1042.0
+offset_bottom = -603.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("4_62ihg")
+texture_disabled = ExtResource("5_g06vn")
+
+[node name="TextureButton2" type="TextureButton" parent="." unique_id=555525356]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1646.0
+offset_top = 417.0
+offset_right = -163.0
+offset_bottom = -571.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("6_lukmk")
+texture_disabled = ExtResource("7_qajty")

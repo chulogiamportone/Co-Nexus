@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3 uid="uid://dcrjhswk20e0p"]
+
+[ext_resource type="Texture2D" uid="uid://74hna61ck7kc" path="res://GAMES/HBR/images/HBR.png" id="1_qlr8s"]
+[ext_resource type="PackedScene" uid="uid://db1pyw8ifje3u" path="res://GAMES/HBR/scene_script/level.tscn" id="2_tl5n3"]
+[ext_resource type="Texture2D" uid="uid://cyg6wgy1fxt51" path="res://GAMES/HBR/images/HBR_icon.png" id="3_i53hu"]
+[ext_resource type="PackedScene" uid="uid://drns7fwaluwqh" path="res://GAMES/HBR/scene_script/player.tscn" id="4_x4kb5"]
+[ext_resource type="Script" uid="uid://bpm5a04g6i2jn" path="res://NEXUS/minigame_data.gd" id="5_dnhye"]
+
+[resource]
+script = ExtResource("5_dnhye")
+title = "Hamster Bubble Racing"
+player_count = "2"
+reward_scene = ExtResource("4_x4kb5")
+description = "Imaginas correr carreras pero con pequeñas patitas?
+Has rodar esa burbuja alrededor de diferentes tampas.
+Choca, vuela y gana la carrera."
+creators = "ARAYA GABRIEL - MUSICA
+CORTEGOSO MARTINA - MUSICA
+GIAMPORTONE JULIAN - DEVELOPER GODOT
+LUCENTINI AGUSTIN - DEVELOPER GODOT
+MARATTA GIANNI  - ARTISTA 3D
+MENDOZA EMILIA - ARTISTA 2D
+PEREZ MATIAS  - ARTISTA 3D
+VILLAFANE LORENZO - UX DESIGNER"
+game_scene = ExtResource("2_tl5n3")
+icon = ExtResource("3_i53hu")
+captura = ExtResource("1_qlr8s")
+metadata/_custom_type_script = "uid://bpm5a04g6i2jn"
