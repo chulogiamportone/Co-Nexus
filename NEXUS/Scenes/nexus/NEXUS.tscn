@@ -16,6 +16,9 @@
 [ext_resource type="PackedScene" uid="uid://cresa1kgpbrdi" path="res://NEXUS/Scenes/nexus/cat.scn" id="14_6kqeo"]
 [ext_resource type="PackedScene" uid="uid://bfqmjyd7ypiqt" path="res://NEXUS/Scenes/nexus/recompensa_1.scn" id="15_6kqeo"]
 [ext_resource type="PackedScene" uid="uid://t6ap2han7h5e" path="res://NEXUS/Scenes/nexus/slide.scn" id="16_ob5qv"]
+[ext_resource type="FontFile" uid="uid://bk8uljoguswn1" path="res://GAMES/HBR/assets/ThaleahFat.ttf" id="17_236pw"]
+[ext_resource type="AudioStream" uid="uid://b3v5i8kfatr8t" path="res://NEXUS/Audio/Lone Robot Piano.mp3" id="17_ob5qv"]
+[ext_resource type="Script" uid="uid://bprwbm0x5mjcf" path="res://NEXUS/Scenes/nexus/exit_pa.gd" id="18_63cd8"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_cwvc3"]
 
@@ -108,6 +111,10 @@ size = Vector2(4, 2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ew7nr"]
 size = Vector3(13.084473, 7.9207764, 8.837463)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gb3bh"]
+height = 5.9904795
+radius = 2.4892578
+
 [node name="NEXUS" type="Node3D" unique_id=1639167720]
 script = ExtResource("1_ew7nr")
 
@@ -132,6 +139,55 @@ mesh = SubResource("QuadMesh_cwvc3")
 
 [node name="Player" parent="." unique_id=1010032142 instance=ExtResource("1_n3mtc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6044874, 1.7134619, -0.5452118)
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1687818246]
+
+[node name="Text" type="Control" parent="UILayer" unique_id=1412602769]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="UILayer/Text" unique_id=1567261920]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = 260.0
+offset_right = 300.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("17_236pw")
+theme_override_font_sizes/font_size = 70
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="UILayer/Text" unique_id=496442331]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -600.0
+offset_top = -200.0
+offset_right = 600.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("17_236pw")
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Helice" parent="." unique_id=2112163092 instance=ExtResource("4_1310i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44867325, -8.280125, 1.6275826)
@@ -189,7 +245,22 @@ render_target_update_mode = 4
 
 [node name="Screen" parent="SubViewport" unique_id=415828141 instance=ExtResource("10_efirp")]
 
-[node name="UILayer" type="CanvasLayer" parent="." unique_id=1675215383]
+[node name="Area3D" type="Area3D" parent="." unique_id=95250032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.21753, 0)
+script = ExtResource("18_63cd8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=349028781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09088898, 5.69123, 0.41359115)
+shape = SubResource("CylinderShape3D_gb3bh")
+debug_color = Color(0.92141134, 5.4772794e-05, 0.6894292, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1167546783]
+stream = ExtResource("17_ob5qv")
+volume_db = -20.0
+autoplay = true
+parameters/looping = true
 
 [connection signal="body_entered" from="AreaAccion" to="." method="_on_area_accion_body_entered"]
 [connection signal="body_exited" from="AreaAccion" to="." method="_on_area_accion_body_exited"]
+[connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]
+[connection signal="body_exited" from="Area3D" to="Area3D" method="_on_body_exited"]

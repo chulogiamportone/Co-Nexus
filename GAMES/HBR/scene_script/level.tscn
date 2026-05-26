@@ -12,9 +12,9 @@
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pmwoq"]
 sky_top_color = Color(0.389371, 0.532866, 0.991924, 1)
-sky_horizon_color = Color(0.826388, 0.936695, 0.697574, 1)
-ground_bottom_color = Color(0.402676, 0.586335, 0.288183, 1)
-ground_horizon_color = Color(0.424175, 0.736669, 0.437012, 1)
+sky_horizon_color = Color(0.8, 0.41568628, 0, 1)
+ground_bottom_color = Color(0.055587783, 0.09936499, 0.028296303, 1)
+ground_horizon_color = Color(0.9562742, 0.5214565, 0.033132825, 1)
 ground_energy_multiplier = 0.74
 
 [sub_resource type="Sky" id="Sky_n78yi"]

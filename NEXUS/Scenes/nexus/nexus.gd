@@ -17,8 +17,9 @@ var is_using_screen = false
 var is_hamster_active = false 
 
 func _ready():
-	ui_layer.hide()
+	
 	activar_jugador_principal()
+	
 
 func _input(event):
 	if is_near_tv and event.is_action_pressed("interact"):
@@ -40,7 +41,7 @@ func _input(event):
 
 func enter_screen():
 	is_using_screen = true
-	ui_layer.show()
+	
 	screen_ui.reparent(ui_layer, false)
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	
@@ -56,7 +57,7 @@ func enter_screen():
 
 func exit_screen():
 	is_using_screen = false
-	ui_layer.hide()
+	
 	screen_ui.reparent(sub_viewport, false)
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	

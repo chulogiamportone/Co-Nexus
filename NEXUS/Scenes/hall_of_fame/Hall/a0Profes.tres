@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DatosFama" format=3 uid="uid://cd4f3fydropsm"]
+
+[ext_resource type="Script" uid="uid://dcij6fmka2q27" path="res://NEXUS/Scenes/hall_of_fame/hall_data.gd" id="1_fu16j"]
+[ext_resource type="Texture2D" uid="uid://c5rj2qfeou11a" path="res://NEXUS/Scenes/hall_of_fame/Hall/profes.jpeg" id="1_t040r"]
+
+[resource]
+script = ExtResource("1_fu16j")
+imagen = ExtResource("1_t040r")
+titulo = "Profesores"
+descripcion = "Julián Giamportone
+Busto Nicole"
+metadata/_custom_type_script = "uid://dcij6fmka2q27"

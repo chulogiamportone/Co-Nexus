@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DatosFama" format=3 uid="uid://cs3sagrwludrg"]
+
+[ext_resource type="Texture2D" uid="uid://dkxeqgwi1u2e4" path="res://NEXUS/Scenes/hall_of_fame/Hall/a1.jpg" id="1_f8rg4"]
+[ext_resource type="Script" uid="uid://dcij6fmka2q27" path="res://NEXUS/Scenes/hall_of_fame/hall_data.gd" id="2_pxadq"]
+
+[resource]
+script = ExtResource("2_pxadq")
+imagen = ExtResource("1_f8rg4")
+titulo = "a1"
+descripcion = "alumnos"
+metadata/_custom_type_script = "uid://dcij6fmka2q27"

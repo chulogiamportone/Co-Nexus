@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://teejbs8ojcvs"]
+
+[ext_resource type="Script" uid="uid://y5ohhq4ju6jl" path="res://GAMES/HBR/scene_script/menu.gd" id="1_avk58"]
+[ext_resource type="Texture2D" uid="uid://sgd7uhe4pd46" path="res://GAMES/HBR/assets/Background.png" id="2_811nu"]
+[ext_resource type="FontFile" uid="uid://bk8uljoguswn1" path="res://GAMES/HBR/assets/ThaleahFat.ttf" id="4_ab50o"]
+[ext_resource type="Theme" uid="uid://b36653tr1evm2" path="res://GAMES/HBR/assets/font_theme_pixelart.tres" id="4_ohrl7"]
+[ext_resource type="AudioStream" uid="uid://dw26alr4tmawq" path="res://GAMES/HBR/music/carrwra.ogg" id="6_2i2lv"]
+
+[sub_resource type="Animation" id="Animation_j0t6w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(705.5, 150)]
+}
+
+[sub_resource type="Animation" id="Animation_k73xh"]
+resource_name = "main_title"
+loop_mode = 1
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 200), Vector2(0, 180), Vector2(0, 200)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7vf8y"]
+_data = {
+&"RESET": SubResource("Animation_j0t6w"),
+&"main_title": SubResource("Animation_k73xh")
+}
+
+[node name="Control" type="Control" unique_id=959095164]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_avk58")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1325006560]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_811nu")
+
+[node name="Label" type="Label" parent="." unique_id=847270492]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 705.5
+offset_top = 150.0
+offset_right = 705.5
+offset_bottom = 418.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme = ExtResource("4_ohrl7")
+theme_override_colors/font_outline_color = Color(0.447059, 0.352941, 0.203922, 1)
+theme_override_constants/line_spacing = -70
+theme_override_fonts/font = ExtResource("4_ab50o")
+theme_override_font_sizes/font_size = 148
+text = "hamster
+bubble
+racing"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1973857155]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -122.0
+offset_top = 60.0
+offset_right = 122.0
+offset_bottom = 355.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="Jugar" type="Button" parent="VBoxContainer" unique_id=1062710134]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("4_ohrl7")
+theme_override_fonts/font = ExtResource("4_ab50o")
+theme_override_font_sizes/font_size = 80
+text = "JUGAR"
+
+[node name="Creditos" type="Button" parent="VBoxContainer" unique_id=950553245]
+layout_mode = 2
+theme = ExtResource("4_ohrl7")
+theme_override_fonts/font = ExtResource("4_ab50o")
+theme_override_font_sizes/font_size = 64
+text = "CREDITOS"
+
+[node name="Salir" type="Button" parent="VBoxContainer" unique_id=1155905573]
+layout_mode = 2
+theme = ExtResource("4_ohrl7")
+theme_override_fonts/font = ExtResource("4_ab50o")
+theme_override_font_sizes/font_size = 64
+text = "SALIR"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1567927413]
+libraries/ = SubResource("AnimationLibrary_7vf8y")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1502786849]
+stream = ExtResource("6_2i2lv")
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="VBoxContainer/Jugar" to="." method="_on_jugar_pressed"]
+[connection signal="pressed" from="VBoxContainer/Creditos" to="." method="_on_creditos_pressed"]
+[connection signal="pressed" from="VBoxContainer/Salir" to="." method="_on_salir_pressed"]

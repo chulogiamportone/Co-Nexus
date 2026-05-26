@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cw3puxoq82h4e"]
+
+[ext_resource type="Script" uid="uid://imd10dlqird3" path="res://NEXUS/Scenes/audio_manager.gd" id="1_jisk1"]
+
+[node name="AudioManager" type="Node" unique_id=1649605450]
+script = ExtResource("1_jisk1")

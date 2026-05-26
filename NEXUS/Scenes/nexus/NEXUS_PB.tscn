@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://da0ehumm2858f"]
+
+[ext_resource type="Script" uid="uid://b150c2qvbj4gp" path="res://NEXUS/Scenes/nexus/nexus_pb.gd" id="1_irv4x"]
+[ext_resource type="Shader" uid="uid://bhkmg1tve20ed" path="res://NEXUS/Scenes/nexus/NEXUS_SKY.gdshader" id="2_wd45p"]
+[ext_resource type="Texture2D" uid="uid://bqd7syiwanai8" path="res://Assets/dron_base/Gemini_Generated_Image_tnnr1utnnr1utnnr.png" id="3_ykyqn"]
+[ext_resource type="PackedScene" uid="uid://ciqrpd5675boy" path="res://NEXUS/Scenes/player/player.tscn" id="4_u3tj7"]
+[ext_resource type="FontFile" uid="uid://bk8uljoguswn1" path="res://GAMES/HBR/assets/ThaleahFat.ttf" id="6_pr0o3"]
+[ext_resource type="PackedScene" uid="uid://b6rn6abtsh8h8" path="res://NEXUS/Scenes/nexus/domo.scn" id="7_1th3a"]
+[ext_resource type="PackedScene" uid="uid://cvq4y63ovmlp0" path="res://NEXUS/Scenes/nexus/caracol.scn" id="8_pb853"]
+[ext_resource type="Script" uid="uid://dhtt3wxnp2r0h" path="res://NEXUS/Scenes/nexus/exit_pb.gd" id="9_ulnq5"]
+[ext_resource type="AudioStream" uid="uid://b3v5i8kfatr8t" path="res://NEXUS/Audio/Lone Robot Piano.mp3" id="17_44qd6"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cwvc3"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1310i"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_cwvc3")
+seamless = true
+invert = true
+seamless_blend_skirt = 1.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_bqxmi"]
+frequency = 0.05
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cwvc3"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_bqxmi")
+seamless = true
+invert = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bqxmi"]
+shader = ExtResource("2_wd45p")
+shader_parameter/sky_color = Color(0.11358895, 0.11269764, 0.23813519, 1)
+shader_parameter/horizon_color = Color(0.0554877, 0.10355001, 0.09457473, 1)
+shader_parameter/stars_sharpness = 0.10000000475
+shader_parameter/stars_scale = 0.60000002524012
+shader_parameter/stars_density = 0.30000001099011997
+shader_parameter/stars_brightness = 8.00000037674012
+shader_parameter/mw_core_color = Color(0.16862746, 0.2784314, 0.40392157, 1)
+shader_parameter/mw_edge_color = Color(0.31596333, 0.25914812, 0.21370104, 1)
+shader_parameter/mw_dust_color = Color(0.1, 0.05, 0.02, 1)
+shader_parameter/mw_intensity = 0.8870000421325
+shader_parameter/mw_angle = 1.2
+shader_parameter/mw_noise_tex = SubResource("NoiseTexture2D_cwvc3")
+shader_parameter/dust_noise_tex = SubResource("NoiseTexture2D_1310i")
+
+[sub_resource type="Sky" id="Sky_cwvc3"]
+sky_material = SubResource("ShaderMaterial_bqxmi")
+process_mode = 2
+radiance_size = 5
+
+[sub_resource type="Environment" id="Environment_1310i"]
+background_mode = 2
+background_energy_multiplier = 4.67
+sky = SubResource("Sky_cwvc3")
+sky_custom_fov = 20.0
+ambient_light_color = Color(0.34407577, 0.34407574, 0.34407574, 1)
+reflected_light_source = 2
+volumetric_fog_density = 0.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gfhcm"]
+height = 1.0
+radius = 15.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iysrb"]
+albedo_color = Color(0.08627451, 0.18039216, 0.2901961, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ug4ku"]
+material = SubResource("StandardMaterial3D_iysrb")
+top_radius = 16.0
+bottom_radius = 14.0
+height = 7.0
+radial_segments = 7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bqxmi"]
+transparency = 1
+albedo_texture = ExtResource("3_ykyqn")
+metallic = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_cwvc3"]
+size = Vector2(30, 30)
+center_offset = Vector3(0, 0.51, 0)
+orientation = 1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ulnq5"]
+height = 13.686523
+radius = 2.849121
+
+[node name="NEXUS_PB" type="Node3D" unique_id=1639167720]
+script = ExtResource("1_irv4x")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=578501583]
+environment = SubResource("Environment_1310i")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1487420883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.5431147, 0)
+disable_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=219368414]
+shape = SubResource("CylinderShape3D_gfhcm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=878983927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+mesh = SubResource("CylinderMesh_ug4ku")
+skeleton = NodePath("")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Floor" unique_id=389285540]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.05071354, 0, 0.8859062)
+material_override = SubResource("StandardMaterial3D_bqxmi")
+mesh = SubResource("QuadMesh_cwvc3")
+
+[node name="Floor2" type="StaticBody3D" parent="." unique_id=1566403243]
+transform = Transform3D(-1, -7.642742e-15, 8.742278e-08, 0, -1, -8.742278e-08, 8.742278e-08, -8.742278e-08, 1, 0, 1.075047, 0)
+disable_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2" unique_id=2112348085]
+shape = SubResource("CylinderShape3D_gfhcm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor2" unique_id=307643343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+mesh = SubResource("CylinderMesh_ug4ku")
+skeleton = NodePath("")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Floor2" unique_id=1506802408]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.05071354, 0, 0.8859062)
+material_override = SubResource("StandardMaterial3D_bqxmi")
+mesh = SubResource("QuadMesh_cwvc3")
+
+[node name="Domo" parent="." unique_id=202709927 instance=ExtResource("7_1th3a")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0.09038448, -4.50981, 0.049586296)
+
+[node name="Player" parent="." unique_id=1010032142 instance=ExtResource("4_u3tj7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0422611, -5.0431147, -5.743756)
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1675215383]
+
+[node name="Text" type="Control" parent="UILayer" unique_id=30373416]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="UILayer/Text" unique_id=1906568971]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = 260.0
+offset_right = 300.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_pr0o3")
+theme_override_font_sizes/font_size = 70
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="UILayer/Text" unique_id=299298439]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -600.0
+offset_top = -200.0
+offset_right = 600.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_pr0o3")
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1167546783]
+stream = ExtResource("17_44qd6")
+volume_db = -20.0
+autoplay = true
+parameters/looping = true
+
+[node name="Caracol" parent="." unique_id=1906271415 instance=ExtResource("8_pb853")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.328161, 0.967587, 0.14278698)
+
+[node name="Area3D" type="Area3D" parent="Caracol" unique_id=803513568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.21753, 0)
+script = ExtResource("9_ulnq5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Caracol/Area3D" unique_id=1391835322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.210082, 2.987549, -0.063215256)
+shape = SubResource("CylinderShape3D_ulnq5")
+debug_color = Color(0.92141134, 5.4772794e-05, 0.6894292, 1)
+
+[connection signal="body_entered" from="Caracol/Area3D" to="Caracol/Area3D" method="_on_body_entered"]
+[connection signal="body_exited" from="Caracol/Area3D" to="Caracol/Area3D" method="_on_body_exited"]

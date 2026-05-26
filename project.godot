@@ -15,9 +15,9 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Proyecto CO-NEXUS"
-config/tags=PackedStringArray("thegates")
+run/main_scene="uid://cyj50xlwlrekh"
 config/features=PackedStringArray("4.6", "Forward Plus")
-boot_splash/bg_color=Color(0.129412, 0.14902, 0.180392, 1)
+boot_splash/image="uid://cnslh3jsqh5bs"
 config/icon="res://icon.png"
 
 [audio]
@@ -28,6 +28,7 @@ driver/enable_input=true
 [autoload]
 
 GlobalR="*uid://xj2q5u3ue7xt"
+AudioManager="*uid://imd10dlqird3"
 
 [display]
 

@@ -4,6 +4,11 @@ var winner: bool=false
 var time_race:int=0
 var time_player:int=0
 
+var target_scene_path: String = ""
+
+func goto_scene(path: String) -> void:
+	target_scene_path = path
+	get_tree().change_scene_to_file("res://NEXUS/Scenes/load_scene.tscn")
 
 func restart()->void:
 	is_race_start=true
