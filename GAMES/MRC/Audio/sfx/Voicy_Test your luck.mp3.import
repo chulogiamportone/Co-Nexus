@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://h876y7c52shi"
+path="res://.godot/imported/Voicy_Test your luck.mp3-8e9c404bd44ff826e940f057b1e94ead.mp3str"
+
+[deps]
+
+source_file="res://GAMES/MRC/Audio/sfx/Voicy_Test your luck.mp3"
+dest_files=["res://.godot/imported/Voicy_Test your luck.mp3-8e9c404bd44ff826e940f057b1e94ead.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -20,5 +20,6 @@ func _on_texture_button_pressed() -> void:
 	GlobalR.time_player=0
 	GlobalR.time_race=0
 	GlobalR.restart()
+	GlobalR.recompensa_HBR=true
 	get_tree().change_scene_to_file("res://NEXUS/Scenes/nexus/NEXUS.tscn")
 	queue_free()

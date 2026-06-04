@@ -5,17 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://bqd7syiwanai8" path="res://Assets/dron_base/Gemini_Generated_Image_tnnr1utnnr1utnnr.png" id="2_ug4ku"]
 [ext_resource type="PackedScene" uid="uid://dij33ke07vxbm" path="res://NEXUS/Scenes/nexus/helice.scn" id="4_1310i"]
 [ext_resource type="Shader" uid="uid://bhkmg1tve20ed" path="res://NEXUS/Scenes/nexus/NEXUS_SKY.gdshader" id="4_iysrb"]
-[ext_resource type="PackedScene" uid="uid://df721wj7bt33l" path="res://led_pixel_tube_stage_light.glb" id="6_cwvc3"]
 [ext_resource type="PackedScene" uid="uid://b6rn6abtsh8h8" path="res://NEXUS/Scenes/nexus/domo.scn" id="6_frppo"]
 [ext_resource type="PackedScene" uid="uid://dplg2wj84tte4" path="res://Assets/TV/modern_smart_tv_led_television_3d_model (1).glb" id="7_1310i"]
 [ext_resource type="Script" uid="uid://ocjmrsl4p7do" path="res://NEXUS/Scenes/nexus/mesh_instance_3d.gd" id="9_2qid4"]
 [ext_resource type="PackedScene" uid="uid://cewk7lh8k8g63" path="res://NEXUS/Scenes/nexus/screen.tscn" id="10_efirp"]
 [ext_resource type="PackedScene" uid="uid://d3mhk4wm3crek" path="res://NEXUS/Scenes/nexus/table.scn" id="11_uee44"]
-[ext_resource type="PackedScene" uid="uid://djmwlrbcfvy0g" path="res://NEXUS/Scenes/nexus/robot.scn" id="12_uee44"]
 [ext_resource type="PackedScene" uid="uid://cb5udmhb5nd2x" path="res://NEXUS/Scenes/nexus/plants.scn" id="13_6kqeo"]
-[ext_resource type="PackedScene" uid="uid://cresa1kgpbrdi" path="res://NEXUS/Scenes/nexus/cat.scn" id="14_6kqeo"]
+[ext_resource type="PackedScene" uid="uid://b5a7xi073cf5t" path="res://NEXUS/Scenes/nexus/recompensa_2.tscn" id="13_ob5qv"]
 [ext_resource type="PackedScene" uid="uid://bfqmjyd7ypiqt" path="res://NEXUS/Scenes/nexus/recompensa_1.scn" id="15_6kqeo"]
-[ext_resource type="PackedScene" uid="uid://t6ap2han7h5e" path="res://NEXUS/Scenes/nexus/slide.scn" id="16_ob5qv"]
 [ext_resource type="FontFile" uid="uid://bk8uljoguswn1" path="res://GAMES/HBR/assets/ThaleahFat.ttf" id="17_236pw"]
 [ext_resource type="AudioStream" uid="uid://b3v5i8kfatr8t" path="res://NEXUS/Audio/Lone Robot Piano.mp3" id="17_ob5qv"]
 [ext_resource type="Script" uid="uid://bprwbm0x5mjcf" path="res://NEXUS/Scenes/nexus/exit_pa.gd" id="18_63cd8"]
@@ -192,9 +189,6 @@ vertical_alignment = 1
 [node name="Helice" parent="." unique_id=2112163092 instance=ExtResource("4_1310i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44867325, -8.280125, 1.6275826)
 
-[node name="TuboLaser" parent="." unique_id=836865628 instance=ExtResource("6_cwvc3")]
-transform = Transform3D(0.9998851, -0.012818193, -0.008094312, 0.012785908, 0.9999101, -0.0040271087, 0.008145216, 0.003923131, 0.9999591, -1.0523815, 2.0961928, -7.8338413)
-
 [node name="Domo" parent="." unique_id=202709927 instance=ExtResource("6_frppo")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0.09038448, -4.50981, 0.049586296)
 
@@ -215,28 +209,21 @@ script = ExtResource("9_2qid4")
 [node name="AreaAccion" type="Area3D" parent="." unique_id=453380478]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaAccion" unique_id=717410318]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3347168, 3.4603882, -8.591522)
+transform = Transform3D(-0.021800742, -0.4336245, 0.90083, 0, 0.9010441, 0.4337276, -0.99976236, 0.009455583, -0.01964343, 0.3347168, 3.4603882, -8.591522)
 shape = SubResource("BoxShape3D_ew7nr")
 
 [node name="Table" parent="." unique_id=1451265586 instance=ExtResource("11_uee44")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.16467, 0.5, -8.348978)
 
-[node name="Robot" parent="." unique_id=1541940003 instance=ExtResource("12_uee44")]
-transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -7.1093416, 1.6829175, -0.40678835)
-
-[node name="Slide" parent="." unique_id=806873581 instance=ExtResource("16_ob5qv")]
-transform = Transform3D(-1.193413, 0, 0.12555909, 0, 1.2, 0, -0.12555909, 0, -1.193413, 10.167785, 1.5979884, -4.4063106)
-visible = false
-
 [node name="Plants" parent="." unique_id=656150392 instance=ExtResource("13_6kqeo")]
 transform = Transform3D(2.9858246, 0, -0.29128954, 0, 3, 0, 0.29128954, 0, 2.9858246, 8.24212, 0.5, 2.594562)
 
-[node name="Cat" parent="." unique_id=1235516182 instance=ExtResource("14_6kqeo")]
-transform = Transform3D(-2.2285233, 0, 2.0084033, 0, 3, 0, -2.0084033, 0, -2.2285233, -1.1568713, 0.4878403, 7.711868)
-
 [node name="Recompensa1" parent="." unique_id=1246523599 instance=ExtResource("15_6kqeo")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -2.4555426, 1.4999999, 2.0424309)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -8.141964, 1.4999999, -3.0147443)
 visible = false
+
+[node name="Recompensa2" parent="." unique_id=854176995 instance=ExtResource("13_ob5qv")]
+transform = Transform3D(-0.7428411, 0, 0.66946775, 0, 1, 0, -0.66946775, 0, -0.7428411, -1.1568713, 0.4878403, 7.711868)
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=770597865]
 handle_input_locally = false

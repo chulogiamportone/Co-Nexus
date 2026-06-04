@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://1hus1eammvh6"
+path="res://.godot/imported/Bouncy Boss Loop (1).mp3-fb795a92066d4d8f9c254d3dd7e81751.mp3str"
+
+[deps]
+
+source_file="res://GAMES/MRC/Audio/Bouncy Boss Loop (1).mp3"
+dest_files=["res://.godot/imported/Bouncy Boss Loop (1).mp3-fb795a92066d4d8f9c254d3dd7e81751.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

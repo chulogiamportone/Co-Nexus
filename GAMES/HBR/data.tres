@@ -3,14 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://74hna61ck7kc" path="res://GAMES/HBR/images/HBR.png" id="1_qlr8s"]
 [ext_resource type="PackedScene" uid="uid://teejbs8ojcvs" path="res://GAMES/HBR/scene_script/Menu.tscn" id="2_qlr8s"]
 [ext_resource type="Texture2D" uid="uid://cyg6wgy1fxt51" path="res://GAMES/HBR/images/HBR_icon.png" id="3_i53hu"]
-[ext_resource type="PackedScene" uid="uid://drns7fwaluwqh" path="res://GAMES/HBR/scene_script/player.tscn" id="4_x4kb5"]
 [ext_resource type="Script" uid="uid://bpm5a04g6i2jn" path="res://NEXUS/minigame_data.gd" id="5_dnhye"]
 
 [resource]
 script = ExtResource("5_dnhye")
 title = "Hamster Bubble Racing"
 player_count = "2"
-reward_scene = ExtResource("4_x4kb5")
 description = "Imaginas correr carreras pero con pequeñas patitas?
 Has rodar esa burbuja alrededor de diferentes tampas.
 Choca, vuela y gana la carrera."

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bti6vubh0ljaw"
+path="res://.godot/imported/Voicy_ Finish Him Sound Effect.mp3-e0c6fec569458964c5161b6dc2bcf9f7.mp3str"
+
+[deps]
+
+source_file="res://GAMES/MRC/Audio/sfx/Voicy_ Finish Him Sound Effect.mp3"
+dest_files=["res://.godot/imported/Voicy_ Finish Him Sound Effect.mp3-e0c6fec569458964c5161b6dc2bcf9f7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

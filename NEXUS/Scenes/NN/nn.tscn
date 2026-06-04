@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cjtdnq2twfsop"]
+
+[ext_resource type="Script" uid="uid://c0qfdtd5e7mvk" path="res://NEXUS/Scenes/NN/nn.gd" id="1_htf7c"]
+[ext_resource type="VideoStream" uid="uid://j6gckl3l48ip" path="res://NEXUS/Scenes/NN/NN_Solution_Design_Final_V4.ogv" id="2_5c0ai"]
+
+[node name="NN" type="Control" unique_id=1349317543]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_htf7c")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1330147645]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_5c0ai")
+speed_scale = 0.7
+autoplay = true
+expand = true
+
+[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]

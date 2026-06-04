@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b5a7xi073cf5t"]
+
+[ext_resource type="Script" uid="uid://c5g4f3sqfn0xf" path="res://NEXUS/Scenes/nexus/recompensa_2.gd" id="1_yvihk"]
+[ext_resource type="PackedScene" uid="uid://cresa1kgpbrdi" path="res://NEXUS/Scenes/nexus/cat.scn" id="2_x3nku"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6kqeo"]
+size = Vector3(0.8142395, 1.6331787, 2.1183548)
+
+[node name="Recompensa2" type="RigidBody3D" unique_id=854176995]
+transform = Transform3D(-0.7428411, 0, 0.66946775, 0, 1, 0, -0.66946775, 0, -0.7428411, 0, 0, 0)
+visible = false
+mass = 40.0
+center_of_mass_mode = 1
+script = ExtResource("1_yvihk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=125143198]
+transform = Transform3D(1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1, 0.032486014, 0.8148804, 0.10150525)
+shape = SubResource("BoxShape3D_6kqeo")
+
+[node name="Cat" parent="." unique_id=1235516182 instance=ExtResource("2_x3nku")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

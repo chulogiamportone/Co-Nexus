@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://bmps7i7e6xb0l" path="res://GAMES/HBR/scene_script/margin_container.gd" id="4_hxeei"]
 [ext_resource type="Theme" uid="uid://b36653tr1evm2" path="res://GAMES/HBR/assets/font_theme_pixelart.tres" id="8_gv85u"]
 [ext_resource type="FontFile" uid="uid://bk8uljoguswn1" path="res://GAMES/HBR/assets/ThaleahFat.ttf" id="8_v0ydn"]
-[ext_resource type="PackedScene" path="res://GAMES/HBR/scene_script/controlloads.tscn" id="9_md65r"]
+[ext_resource type="PackedScene" uid="uid://ogbxsfo3tbgi" path="res://GAMES/HBR/scene_script/controlloads.tscn" id="9_md65r"]
 
 [sub_resource type="Animation" id="Animation_culgp"]
 length = 0.8
@@ -184,3 +184,10 @@ text = "CONTROLES"
 
 [node name="Control" parent="." unique_id=2126943860 instance=ExtResource("9_md65r")]
 layout_mode = 1
+anchors_preset = 15
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0

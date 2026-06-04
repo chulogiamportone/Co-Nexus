@@ -1,7 +1,7 @@
 class_name PlayerLobby extends RigidBody3D
 
 @export var move_speed := 50
-@export var jump_force := 100.0
+@export var jump_force := 30.0
 @export var camera_rotation_speed := 1.1 
 @export var max_velocity := 80
 @export var is_player_two :bool=false
@@ -17,7 +17,7 @@ func _ready() -> void:
 	camera_rig.top_level = true
 	camera_rig.global_position = global_position
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	mass = 2
 	angular_damp = 20
 	if physics_material_override:

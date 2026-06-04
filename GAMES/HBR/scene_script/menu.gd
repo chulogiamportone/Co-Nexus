@@ -22,4 +22,4 @@ func _on_creditos_pressed() -> void:
 
 func _on_salir_pressed() -> void:
 	# Quit the game
-	get_tree().change_scene_to_file("res://NEXUS/Scenes/nexus/NEXUS.tscn")
+	GlobalR.goto_scene("res://NEXUS/Scenes/nexus/NEXUS.tscn")

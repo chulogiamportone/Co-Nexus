@@ -79,6 +79,7 @@ func _on_next_pressed():
 		update_ui()
 
 func _on_jugar_pressed():
+	Pause.is_paused_activate=true
 	var current_game = available_games[current_index]
 	if current_game.game_scene:
 		# Lógica para lanzar el minijuego

@@ -13,21 +13,16 @@
 [ext_resource type="Texture2D" uid="uid://bwyj8xtexcl60" path="res://GAMES/HBR/assets/controles/D.png" id="11_herrm"]
 [ext_resource type="Texture2D" uid="uid://d15r07fsfy1xn" path="res://GAMES/HBR/assets/controles/SPACEALTERNATIVE.png" id="12_n2244"]
 
-[node name="Control" type="Control"]
+[node name="Control" type="Control" unique_id=589874329]
 layout_mode = 3
-anchors_preset = 14
-anchor_top = 0.5
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = 4.0
-offset_top = -533.0
-offset_right = 4.0
-offset_bottom = 125.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Player2_label" type="MarginContainer" parent="."]
-layout_mode = 2
+[node name="Player2_label" type="MarginContainer" parent="." unique_id=1266798814]
+layout_mode = 0
 offset_left = 1068.0
 offset_top = 473.5
 offset_right = 1312.0
@@ -35,7 +30,7 @@ offset_bottom = 532.5
 grow_horizontal = 2
 size_flags_vertical = 0
 
-[node name="Label" type="Label" parent="Player2_label"]
+[node name="Label" type="Label" parent="Player2_label" unique_id=1565772422]
 texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 0
@@ -46,9 +41,9 @@ theme_override_font_sizes/font_size = 64
 text = "PLAYER 2"
 horizontal_alignment = 1
 
-[node name="Keys_P2" type="GridContainer" parent="."]
+[node name="Keys_P2" type="GridContainer" parent="." unique_id=160685863]
 texture_filter = 1
-layout_mode = 2
+layout_mode = 0
 offset_left = 980.0
 offset_top = 540.5
 offset_right = 1045.0
@@ -60,45 +55,45 @@ pivot_offset = Vector2(-50, 0)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="GridContainer3" type="GridContainer" parent="Keys_P2"]
+[node name="GridContainer3" type="GridContainer" parent="Keys_P2" unique_id=646450694]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="TextureRect" type="TextureRect" parent="Keys_P2/GridContainer3"]
+[node name="TextureRect" type="TextureRect" parent="Keys_P2/GridContainer3" unique_id=1453679865]
 layout_mode = 2
 texture = ExtResource("3_hfkyh")
 
-[node name="GridContainer" type="GridContainer" parent="Keys_P2"]
+[node name="GridContainer" type="GridContainer" parent="Keys_P2" unique_id=1173866634]
 texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 4
 columns = 3
 
-[node name="TextureRect2" type="TextureRect" parent="Keys_P2/GridContainer"]
+[node name="TextureRect2" type="TextureRect" parent="Keys_P2/GridContainer" unique_id=1775974572]
 layout_mode = 2
 texture = ExtResource("4_0h7np")
 
-[node name="TextureRect3" type="TextureRect" parent="Keys_P2/GridContainer"]
+[node name="TextureRect3" type="TextureRect" parent="Keys_P2/GridContainer" unique_id=787916980]
 layout_mode = 2
 texture = ExtResource("5_xdkxi")
 
-[node name="TextureRect4" type="TextureRect" parent="Keys_P2/GridContainer"]
+[node name="TextureRect4" type="TextureRect" parent="Keys_P2/GridContainer" unique_id=1130921607]
 layout_mode = 2
 texture = ExtResource("6_tyucm")
 
-[node name="GridContainer2" type="GridContainer" parent="Keys_P2"]
+[node name="GridContainer2" type="GridContainer" parent="Keys_P2" unique_id=114484183]
 texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 4
 columns = 4
 
-[node name="TextureRect5" type="TextureRect" parent="Keys_P2/GridContainer2"]
+[node name="TextureRect5" type="TextureRect" parent="Keys_P2/GridContainer2" unique_id=1156786311]
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("7_dyy56")
 
-[node name="Player1_label" type="MarginContainer" parent="."]
-layout_mode = 2
+[node name="Player1_label" type="MarginContainer" parent="." unique_id=1287283454]
+layout_mode = 0
 offset_left = 602.0
 offset_top = 470.0
 offset_right = 834.0
@@ -107,7 +102,7 @@ grow_horizontal = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 
-[node name="Label" type="Label" parent="Player1_label"]
+[node name="Label" type="Label" parent="Player1_label" unique_id=2002800376]
 texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 0
@@ -119,9 +114,9 @@ theme_override_font_sizes/font_size = 64
 text = "PLAYER 1"
 horizontal_alignment = 1
 
-[node name="Keys_P1" type="GridContainer" parent="."]
+[node name="Keys_P1" type="GridContainer" parent="." unique_id=352572706]
 texture_filter = 1
-layout_mode = 2
+layout_mode = 0
 offset_left = 462.0
 offset_top = 540.5
 offset_right = 560.0
@@ -133,39 +128,39 @@ pivot_offset = Vector2(-50, 0)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="GridContainer3" type="GridContainer" parent="Keys_P1"]
+[node name="GridContainer3" type="GridContainer" parent="Keys_P1" unique_id=1055502665]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="TextureRect" type="TextureRect" parent="Keys_P1/GridContainer3"]
+[node name="TextureRect" type="TextureRect" parent="Keys_P1/GridContainer3" unique_id=137401837]
 layout_mode = 2
 texture = ExtResource("8_mucg4")
 
-[node name="GridContainer" type="GridContainer" parent="Keys_P1"]
+[node name="GridContainer" type="GridContainer" parent="Keys_P1" unique_id=1882514522]
 texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 4
 columns = 3
 
-[node name="TextureRect2" type="TextureRect" parent="Keys_P1/GridContainer"]
+[node name="TextureRect2" type="TextureRect" parent="Keys_P1/GridContainer" unique_id=858923904]
 layout_mode = 2
 texture = ExtResource("9_861ft")
 
-[node name="TextureRect3" type="TextureRect" parent="Keys_P1/GridContainer"]
+[node name="TextureRect3" type="TextureRect" parent="Keys_P1/GridContainer" unique_id=708632316]
 layout_mode = 2
 texture = ExtResource("10_v1mpr")
 
-[node name="TextureRect4" type="TextureRect" parent="Keys_P1/GridContainer"]
+[node name="TextureRect4" type="TextureRect" parent="Keys_P1/GridContainer" unique_id=2133064897]
 layout_mode = 2
 texture = ExtResource("11_herrm")
 
-[node name="GridContainer2" type="GridContainer" parent="Keys_P1"]
+[node name="GridContainer2" type="GridContainer" parent="Keys_P1" unique_id=266298818]
 texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 4
 columns = 4
 
-[node name="TextureRect5" type="TextureRect" parent="Keys_P1/GridContainer2"]
+[node name="TextureRect5" type="TextureRect" parent="Keys_P1/GridContainer2" unique_id=357123221]
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("12_n2244")

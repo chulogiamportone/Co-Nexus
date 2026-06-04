@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://derycn4g4hyy7"
+path="res://.godot/imported/Neon Glove Gauntlet (1).mp3-465c5426c4faace1c9cbf6ca4929a215.mp3str"
+
+[deps]
+
+source_file="res://GAMES/MRC/Audio/Neon Glove Gauntlet (1).mp3"
+dest_files=["res://.godot/imported/Neon Glove Gauntlet (1).mp3-465c5426c4faace1c9cbf6ca4929a215.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

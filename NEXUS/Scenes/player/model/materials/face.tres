@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://lx5p8w6kxk2b"]
+
+[ext_resource type="Shader" uid="uid://cn2hf5o4glv8b" path="res://NEXUS/Scenes/player/model/materials/face_mat.gdshader" id="1_x4vo4"]
+[ext_resource type="Texture2D" uid="uid://dbag7f8i27ub1" path="res://NEXUS/Scenes/player/model/faces/open.png" id="2_ag0k4"]
+
+[resource]
+render_priority = 2
+shader = ExtResource("1_x4vo4")
+shader_parameter/face_texture = ExtResource("2_ag0k4")
+shader_parameter/intensity = 0.5
+shader_parameter/eye_color = Color(1, 1, 0, 1)
+shader_parameter/background_color = Color(0.11119696, 0.11119682, 0.11119675, 1)
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+shader_parameter/screen_red_offset = Vector2(0, 0)
+shader_parameter/screen_green_offset = Vector2(0, 0)
+shader_parameter/screen_blue_offset = Vector2(0, 0)
+shader_parameter/pixel_size = 0.1

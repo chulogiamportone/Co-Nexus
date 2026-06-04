@@ -1,8 +1,9 @@
 extends CharacterBody3D
 
-
+## Character maximum walk speed on the ground.
+@export var walk_speed := 4.0
 ## Character maximum run speed on the ground.
-@export var move_speed := 8.0
+@export var run_speed := 8.0
 ## Forward impulse after a melee attack.
 @export var attack_impulse := 10.0
 ## Movement acceleration (how fast character achieve maximum speed)
@@ -18,6 +19,9 @@ extends CharacterBody3D
 @export var stopping_speed := 1.0
 ## Clamp sync delta for faster interpolation
 @export var sync_delta_max := 0.2
+
+## Tiempo que tarda el personaje en saltar físicamente después de iniciar la animación
+@export var jump_delay_time := 1.0 
 
 @onready var _rotation_root: Node3D = $CharacterRotationRoot
 @onready var _camera_controller: CameraController = $CameraController
@@ -44,8 +48,13 @@ var sync_delta: float
 ## Tiempo de espera en segundos (Cooldown)
 @export var kick_cooldown_time := 10.0 
 
-# Variable interna para llevar la cuenta del tiempo
+# Variables de estado internas
 var _current_kick_timer := 0.0
+var _was_in_air := false
+var _was_moving := false
+var _jump_delay_timer := 0.0
+var _is_preparing_jump := false
+
 
 func _ready() -> void:
 	if is_multiplayer_authority():
@@ -53,8 +62,6 @@ func _ready() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	else:
 		rotation_speed /= 1.5
-	
-
 
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority(): interpolate_client(delta); return
@@ -69,13 +76,13 @@ func _physics_process(delta: float) -> void:
 		_ground_height = global_position.y
 	
 	# Get input and movement state
-	var is_just_jumping := Input.is_action_just_pressed("jump") and is_on_floor()
-	var is_air_boosting := Input.is_action_pressed("jump") and not is_on_floor() and velocity.y > 0.0
+	var is_just_pressing_jump := Input.is_action_just_pressed("jump") and is_on_floor() and not _is_preparing_jump and false
+	var is_air_boosting := Input.is_action_pressed("jump") and not is_on_floor() and velocity.y > 0.0 and not _is_preparing_jump
 	
 	_move_direction = _get_camera_oriented_input()
 	
 	if EditMode.is_enabled:
-		is_just_jumping = false
+		is_just_pressing_jump = false
 		is_air_boosting = false
 		_move_direction = Vector3.ZERO
 	
@@ -86,84 +93,84 @@ func _physics_process(delta: float) -> void:
 	
 	_orient_character_to_direction(_last_strong_direction, delta)
 	
+	# --- LÓGICA DE VELOCIDAD (WALK / RUN) ---
+	var current_speed := walk_speed
+	if Input.is_key_pressed(KEY_SHIFT):
+		current_speed = run_speed
+	
 	# We separate out the y velocity to not interpolate on the gravity
 	var y_velocity := velocity.y
 	velocity.y = 0.0
-	velocity = velocity.lerp(_move_direction * move_speed, acceleration * delta)
+	velocity = velocity.lerp(_move_direction * current_speed, acceleration * delta)
 	if _move_direction.length() == 0 and velocity.length() < stopping_speed:
 		velocity = Vector3.ZERO
 	velocity.y = y_velocity
 	
-	# Update position
-	
+	# Update position y gravedad
 	velocity.y += _gravity * delta
 	
-	if is_just_jumping:
-		velocity.y += jump_initial_impulse
+	# --- NUEVO SISTEMA DE RETRASO DE SALTO ---
+	if is_just_pressing_jump:
+		_is_preparing_jump = true
+		_jump_delay_timer = jump_delay_time
+		_character_skin.jump.rpc() # Ejecutamos la animación de inmediato
+	
+	if _is_preparing_jump:
+		_jump_delay_timer -= delta # Restamos el tiempo transcurrido
+		if _jump_delay_timer <= 0.0:
+			_is_preparing_jump = false
+			# Aplicamos el impulso físico solo si sigue en el piso tras esperar
+			if is_on_floor():
+				velocity.y += jump_initial_impulse
+				
 	elif is_air_boosting:
 		velocity.y += jump_additional_force * delta
 	
-	# Set character animation
-	if is_just_jumping:
-		_character_skin.jump.rpc()
-	elif not is_on_floor() and velocity.y < 0:
-		_character_skin.fall.rpc()
-	elif is_on_floor():
+	# --- LÓGICA DE ANIMACIÓN (MOVERSE) ---
+	if is_on_floor() and not _is_preparing_jump:
 		var xz_velocity := Vector3(velocity.x, 0, velocity.z)
-		if xz_velocity.length() > stopping_speed:
-			_character_skin.set_moving.rpc(true)
-			_character_skin.set_moving_speed.rpc(inverse_lerp(0.0, move_speed, xz_velocity.length()))
-		else:
-			_character_skin.set_moving.rpc(false)
+		var is_moving_now := xz_velocity.length() > stopping_speed
+		
+		# Solo llamamos a set_moving si el estado realmente cambió
+		if is_moving_now != _was_moving:
+			_character_skin.set_moving.rpc(is_moving_now)
+			_was_moving = is_moving_now
+			
+		if is_moving_now:
+			_character_skin.set_moving_speed.rpc(inverse_lerp(walk_speed, run_speed - 0.2, xz_velocity.length()))
+	
+	# Guardamos el estado del aire antes de mover
+	_was_in_air = not is_on_floor()
 	
 	var position_before := global_position
 	move_and_slide()
 	
-	# --- NUEVO CÓDIGO PARA EL IMPULSO ---
+	# --- LÓGICA DE ATERRIZAJE (FALL) ---
+	if _was_in_air and is_on_floor():
+		_character_skin.fall.rpc()
+		if _character_skin.has_method("play_landing_sound"):
+			_character_skin.play_landing_sound()
 	
-	# 1. Actualizar el temporizador del cooldown
+	# --- LÓGICA DE COLISIÓN (IMPULSOS/PATADA) ---
 	if _current_kick_timer > 0:
 		_current_kick_timer -= delta
 
-	# 2. Detectar colisiones después del movimiento
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)
 		var collider = collision.get_collider()
 		
-		# Verificamos si tocamos un objeto físico (la bola)
 		if collider is RigidBody3D:
-			# Aquí definimos la tecla. Ejemplo: Tecla "F" o una acción llamada "super_shot"
 			if Input.is_key_pressed(KEY_F) and _current_kick_timer <= 0:
-				
-				# Calcular la dirección del empuje (usando la normal de colisión invertida)
-				# Esto empuja la bola en la dirección opuesta a donde chocaste
 				var impulse_direction = -collision.get_normal()
-				
-				# Opcional: Empujar ligeramente hacia arriba para que no roce el suelo
 				impulse_direction.y += 0.2
 				impulse_direction = impulse_direction.normalized()
 				
-				# Aplicar el impulso a la bola
 				collider.apply_central_impulse(impulse_direction * super_kick_force)
-				
-				# Reiniciar el cooldown
 				_current_kick_timer = kick_cooldown_time
 				print("¡Super disparo activado! Cooldown iniciado.")
-			
-			# (Opcional) Empuje normal pasivo para que se sienta natural al caminar
-			# else:
-			#    collider.apply_central_impulse(-collision.get_normal() * 1.0)
-	
-	# Código para empujar RigidBodies
-	for i in get_slide_collision_count():
-		var collision = get_slide_collision(i)
-		if collision.get_collider() is RigidBody3D:
-			var bola = collision.get_collider()
-			# "push_force" es la fuerza del empuje. Ajusta este número (ej. 1.0, 5.0)
-			var push_force = 1.0 
-			# Aplicamos un impulso en la dirección contraria al choque (hacia la bola)
-			bola.apply_central_impulse(-collision.get_normal() * push_force)
-	
+			else:
+				var push_force = 1.0 
+				collider.apply_central_impulse(-collision.get_normal() * push_force)
 	
 	var position_after := global_position
 	
@@ -176,13 +183,11 @@ func _physics_process(delta: float) -> void:
 	
 	set_sync_properties()
 
-
 func set_sync_properties() -> void:
 	_position = position
 	_velocity = velocity
 	_direction = _move_direction
 	_strong_direction = _last_strong_direction
-
 
 func on_synchronized() -> void:
 	velocity = _velocity
@@ -191,7 +196,6 @@ func on_synchronized() -> void:
 	var sync_time_ms = Time.get_ticks_msec()
 	sync_delta = clampf(float(sync_time_ms - last_sync_time_ms) / 1000, 0, sync_delta_max)
 	last_sync_time_ms = sync_time_ms
-
 
 func interpolate_client(delta: float) -> void:
 	_orient_character_to_direction(_strong_direction, delta)
@@ -213,7 +217,6 @@ func interpolate_client(delta: float) -> void:
 	velocity.y += _gravity * delta
 	move_and_slide()
 
-
 func _get_camera_oriented_input() -> Vector3:
 	var raw_input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
@@ -226,7 +229,6 @@ func _get_camera_oriented_input() -> Vector3:
 	input.y = 0.0
 	return input
 
-
 func _orient_character_to_direction(direction: Vector3, delta: float) -> void:
 	var left_axis := Vector3.UP.cross(direction)
 	var rotation_basis := Basis(left_axis, Vector3.UP, direction).get_rotation_quaternion()
@@ -234,7 +236,6 @@ func _orient_character_to_direction(direction: Vector3, delta: float) -> void:
 	_rotation_root.transform.basis = Basis(_rotation_root.transform.basis.get_rotation_quaternion().slerp(rotation_basis, delta * rotation_speed)).scaled(
 		model_scale
 	)
-
 
 @rpc("any_peer", "call_remote", "reliable")
 func respawn(spawn_position: Vector3) -> void:

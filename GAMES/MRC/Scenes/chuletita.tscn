@@ -1,0 +1,618 @@
+[gd_scene format=3 uid="uid://cp2vhfdrfhcow"]
+
+[ext_resource type="Script" uid="uid://c64yxq26v4dhi" path="res://GAMES/MRC/Scenes/chuletita.gd" id="1_pi038"]
+[ext_resource type="Texture2D" uid="uid://cx0f8vebctipy" path="res://GAMES/MRC/Assets/game/background.png" id="1_r2671"]
+[ext_resource type="Script" uid="uid://smxaqoiu6a5p" path="res://GAMES/MRC/Scenes/ui.gd" id="2_2r1nu"]
+[ext_resource type="Script" uid="uid://ddx2ymhuoi672" path="res://GAMES/MRC/Scenes/player.gd" id="2_f41gw"]
+[ext_resource type="Texture2D" uid="uid://lfgjkqbcbylg" path="res://GAMES/MRC/Assets/buttons/keyboard_arrows_up.png" id="2_kh7y5"]
+[ext_resource type="Script" uid="uid://cmcc0bnxfywtq" path="res://GAMES/MRC/Scenes/camera_2d.gd" id="2_y6p77"]
+[ext_resource type="Texture2D" uid="uid://ho2maa48ud63" path="res://GAMES/MRC/Assets/buttons/keyboard_arrows_down.png" id="3_winwy"]
+[ext_resource type="Texture2D" uid="uid://ctqp0hsjsrfim" path="res://GAMES/MRC/Assets/buttons/keyboard_arrows_left.png" id="4_603ni"]
+[ext_resource type="Script" uid="uid://c2vchwgovf4de" path="res://GAMES/MRC/Scenes/techo.gd" id="4_k3h06"]
+[ext_resource type="SpriteFrames" uid="uid://bx1m84xpf7ghd" path="res://GAMES/MRC/Scenes/cats/orange.tres" id="4_njktm"]
+[ext_resource type="FontFile" uid="uid://cn1pduy0hqljw" path="res://GAMES/MRC/Assets/fonts/beatstreet.ttf" id="4_rage8"]
+[ext_resource type="SpriteFrames" uid="uid://bfw268c0espm0" path="res://GAMES/MRC/Scenes/cats/blaqui.tres" id="5_53mpi"]
+[ext_resource type="Script" uid="uid://p5h3e3fs7uh5" path="res://GAMES/MRC/Scenes/UI_key.gd" id="5_lc054"]
+[ext_resource type="Texture2D" uid="uid://6x5v1rjg5f15" path="res://GAMES/MRC/Assets/buttons/keyboard_arrows_right.png" id="5_vgswf"]
+[ext_resource type="SpriteFrames" uid="uid://cv36kikpnxkkd" path="res://GAMES/MRC/Scenes/cats/key_animation.tres" id="6_5qvwh"]
+[ext_resource type="SpriteFrames" uid="uid://cxib3g8ej76gj" path="res://GAMES/MRC/Scenes/cats/fight.tres" id="7_53mpi"]
+[ext_resource type="Texture2D" uid="uid://bhqsbbi0baddx" path="res://GAMES/MRC/Assets/game/mandarina.png" id="9_7ox18"]
+[ext_resource type="Texture2D" uid="uid://dnjh6xu88x0nk" path="res://GAMES/MRC/Assets/game/orange.png" id="10_nigha"]
+[ext_resource type="Script" uid="uid://dl2vxrqc286tm" path="res://GAMES/MRC/Scenes/respawn_area.gd" id="11_k0wah"]
+[ext_resource type="Texture2D" uid="uid://bhjhl3ywj40tb" path="res://GAMES/MRC/Assets/game/blaqui.png" id="11_lggby"]
+[ext_resource type="SpriteFrames" uid="uid://bn73scyce4yuy" path="res://GAMES/MRC/Scenes/cats/ui_orange.tres" id="12_kh7y5"]
+[ext_resource type="SpriteFrames" uid="uid://cvdrn3ogiif8p" path="res://GAMES/MRC/Scenes/cats/ui_blaqui.tres" id="13_winwy"]
+[ext_resource type="Texture2D" uid="uid://3ds2wdxdfa7r" path="res://GAMES/MRC/Assets/game/catality.png" id="15_kh7y5"]
+[ext_resource type="Script" uid="uid://cuis78wdxop7j" path="res://GAMES/MRC/Scenes/objets.gd" id="16_mhlw8"]
+[ext_resource type="AudioStream" uid="uid://b5cefmbhjyifw" path="res://GAMES/MRC/Audio/Miau Fight.mp3" id="17_5qvwh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r5tn8"]
+size = Vector2(241, 353)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y6p77"]
+size = Vector2(230, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_njktm"]
+size = Vector2(109, 42)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_53mpi"]
+radius = 55.0
+height = 230.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_whgob"]
+size = Vector2(230, 165)
+
+[sub_resource type="Animation" id="Animation_vito0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D/Label:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [null]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D/Label:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vht0l"]
+resource_name = "new_animation"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D/Label:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 5.6568522, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D/Label:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.45, 0.45), Vector2(0.55, 0.55), Vector2(0.45, 0.45)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f2ggp"]
+_data = {
+&"RESET": SubResource("Animation_vito0"),
+&"new_animation": SubResource("Animation_vht0l")
+}
+
+[sub_resource type="Animation" id="Animation_pi038"]
+resource_name = "Ml"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ML:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-76, 830), Vector2(191, 830), Vector2(191, 830), Vector2(-76, 830)]
+}
+
+[sub_resource type="Animation" id="Animation_7ox18"]
+resource_name = "Mr"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MR:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2002, 830), Vector2(1727, 830), Vector2(1727, 830), Vector2(2002, 830)]
+}
+
+[sub_resource type="Animation" id="Animation_kdwnj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ML:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-76, 740)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MR:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2002, 739)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7df30"]
+_data = {
+&"Ml": SubResource("Animation_pi038"),
+&"Mr": SubResource("Animation_7ox18"),
+&"RESET": SubResource("Animation_kdwnj")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_whgob"]
+height = 50.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k0wah"]
+radius = 50.0
+height = 120.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2r1nu"]
+height = 50.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r2671"]
+radius = 50.0
+height = 120.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r2671"]
+size = Vector2(5616, 360)
+
+[node name="Battle" type="Node2D" unique_id=598080482 node_paths=PackedStringArray("player_1", "player_2", "camera", "background", "title_label", "icons_container")]
+script = ExtResource("1_pi038")
+player_1 = NodePath("Players/CharacterBody2D")
+player_2 = NodePath("Players/CharacterBody2D2")
+camera = NodePath("Camera2D")
+background = NodePath("Build/Background/Blackground")
+title_label = NodePath("UI/Fatality/Fatality")
+icons_container = NodePath("UI/Fatality/HBoxContainer")
+tex_up = ExtResource("2_kh7y5")
+tex_down = ExtResource("3_winwy")
+tex_left = ExtResource("4_603ni")
+tex_right = ExtResource("5_vgswf")
+
+[node name="Build" type="Node2D" parent="." unique_id=756232440]
+
+[node name="Background" type="TextureRect" parent="Build" unique_id=1126500282]
+offset_left = -1845.0
+offset_top = -2131.0
+offset_right = 3774.0
+offset_bottom = 998.0
+texture = ExtResource("1_r2671")
+expand_mode = 3
+stretch_mode = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="Blackground" type="ColorRect" parent="Build/Background" unique_id=1588898311]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Valla" type="StaticBody2D" parent="Build" unique_id=727848951]
+position = Vector2(0, 723)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Build/Valla" unique_id=1522455438]
+position = Vector2(-100.5, 183.5)
+shape = SubResource("RectangleShape2D_r5tn8")
+
+[node name="Tejas" type="Area2D" parent="Build" unique_id=335539147]
+script = ExtResource("4_k3h06")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Build/Tejas" unique_id=2124442122]
+position = Vector2(199, 206)
+polygon = PackedVector2Array(-197, 502, 1717, 504, 1537, -4, 0, 0)
+
+[node name="Techo" type="Area2D" parent="Build" unique_id=174467352]
+script = ExtResource("4_k3h06")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Build/Techo" unique_id=16555057]
+position = Vector2(197, 63)
+polygon = PackedVector2Array(0, 0, 146, -357, 1396, -362, 1536, -1)
+
+[node name="Tanque" type="Area2D" parent="Build" unique_id=1791575285]
+position = Vector2(1309, -623)
+script = ExtResource("4_k3h06")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Build/Tanque" unique_id=161656046]
+polygon = PackedVector2Array(0, 0, 33, 126, 331, 126, 267, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Build/Tanque" unique_id=1685948125]
+position = Vector2(154, -148)
+shape = SubResource("RectangleShape2D_y6p77")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Build/Tanque" unique_id=649188048]
+position = Vector2(154.5, -204)
+shape = SubResource("RectangleShape2D_njktm")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Build/Tanque" unique_id=722000410]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Build/Tanque/StaticBody2D" unique_id=818241201]
+position = Vector2(154, 44)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_53mpi")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Build/Tanque/StaticBody2D" unique_id=412977861]
+position = Vector2(154, -35.5)
+shape = SubResource("RectangleShape2D_whgob")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1457117305]
+script = ExtResource("2_2r1nu")
+
+[node name="P1" type="Node2D" parent="UI" unique_id=672638021]
+
+[node name="VidasP1" type="Label" parent="UI/P1" unique_id=1677759554]
+offset_left = 70.0
+offset_top = 70.0
+offset_right = 110.0
+offset_bottom = 148.0
+theme_override_fonts/font = ExtResource("4_rage8")
+theme_override_font_sizes/font_size = 60
+text = "7"
+vertical_alignment = 1
+
+[node name="UI_keyP1" type="Control" parent="UI/P1" unique_id=1912203776]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 250.0
+offset_top = 600.0
+offset_right = 250.0
+offset_bottom = 600.0
+grow_horizontal = 2
+script = ExtResource("5_lc054")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UI/P1/UI_keyP1" unique_id=1123281064]
+position = Vector2(0, 200)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("6_5qvwh")
+animation = &"key_left"
+
+[node name="Label" type="Label" parent="UI/P1/UI_keyP1/AnimatedSprite2D" unique_id=1987187973]
+offset_left = -97.499985
+offset_top = 20.0
+offset_right = 102.500015
+offset_bottom = 119.99999
+pivot_offset = Vector2(100, 45)
+theme_override_fonts/font = ExtResource("4_rage8")
+theme_override_font_sizes/font_size = 70
+text = "Attack!!!"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/P1/UI_keyP1" unique_id=1450461538]
+libraries/ = SubResource("AnimationLibrary_f2ggp")
+autoplay = &"new_animation"
+
+[node name="Bar1" type="ProgressBar" parent="UI/P1" unique_id=1994999171]
+offset_left = 300.0
+offset_top = 120.0
+offset_right = 700.0
+offset_bottom = 184.0
+scale = Vector2(1, 1.0156153)
+theme_override_fonts/font = ExtResource("4_rage8")
+theme_override_font_sizes/font_size = 45
+max_value = 20.0
+step = 1.0
+value = 20.0
+show_percentage = false
+
+[node name="p1" type="AnimatedSprite2D" parent="UI/P1" unique_id=1068008219]
+position = Vector2(200, 150)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("12_kh7y5")
+animation = &"5"
+
+[node name="P2" type="Node2D" parent="UI" unique_id=733238947]
+
+[node name="VidasP2" type="Label" parent="UI/P2" unique_id=116860226]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 1810.0
+offset_top = 70.0
+offset_right = 1850.0
+offset_bottom = 148.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("4_rage8")
+theme_override_font_sizes/font_size = 60
+text = "7"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="UI_keyP2" type="Control" parent="UI/P2" unique_id=1831389668]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 1670.0
+offset_top = 600.0
+offset_right = 1670.0
+offset_bottom = 600.0
+grow_horizontal = 2
+script = ExtResource("5_lc054")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UI/P2/UI_keyP2" unique_id=102759272]
+position = Vector2(0, 200)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("6_5qvwh")
+animation = &"key_vertical"
+
+[node name="Label" type="Label" parent="UI/P2/UI_keyP2/AnimatedSprite2D" unique_id=295765711]
+offset_left = -97.499985
+offset_top = 20.0
+offset_right = 102.500015
+offset_bottom = 119.99999
+pivot_offset = Vector2(100, 45)
+theme_override_fonts/font = ExtResource("4_rage8")
+theme_override_font_sizes/font_size = 70
+text = "Attack!!!"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/P2/UI_keyP2" unique_id=2118687271]
+libraries/ = SubResource("AnimationLibrary_f2ggp")
+autoplay = &"new_animation"
+
+[node name="Bar2" type="ProgressBar" parent="UI/P2" unique_id=1884050963]
+offset_left = 1220.0
+offset_top = 120.0
+offset_right = 1620.0
+offset_bottom = 184.0
+theme_override_fonts/font = ExtResource("4_rage8")
+theme_override_font_sizes/font_size = 45
+max_value = 20.0
+step = 1.0
+value = 20.0
+fill_mode = 1
+show_percentage = false
+
+[node name="p2" type="AnimatedSprite2D" parent="UI/P2" unique_id=2114164142]
+position = Vector2(1720, 150)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("13_winwy")
+animation = &"1"
+
+[node name="InitialLabel" type="Label" parent="UI" unique_id=1520809047]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 200.0
+offset_right = 20.0
+offset_bottom = 265.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_rage8")
+theme_override_font_sizes/font_size = 100
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mandarina" type="Node2D" parent="UI" unique_id=417260638]
+
+[node name="MR" type="Sprite2D" parent="UI/Mandarina" unique_id=52453165]
+position = Vector2(2002, 739)
+scale = Vector2(0.53681636, 0.53681636)
+texture = ExtResource("9_7ox18")
+
+[node name="ML" type="Sprite2D" parent="UI/Mandarina" unique_id=1211802502]
+position = Vector2(-76, 740)
+scale = Vector2(0.53681636, 0.53681636)
+texture = ExtResource("9_7ox18")
+flip_h = true
+
+[node name="Mandarina" type="AnimationPlayer" parent="UI/Mandarina" unique_id=2028307037]
+libraries/ = SubResource("AnimationLibrary_7df30")
+
+[node name="Fatality" type="Control" parent="UI" unique_id=448636546]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fatality" type="TextureRect" parent="UI/Fatality" unique_id=1802512633]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1560.0
+offset_top = -400.0
+offset_right = 1560.0
+offset_bottom = 944.0
+grow_horizontal = 2
+scale = Vector2(0.2, 0.2)
+pivot_offset = Vector2(1560, 672)
+texture = ExtResource("15_kh7y5")
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Fatality" unique_id=1344419697]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/Fatality/HBoxContainer" unique_id=402056189]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="UI/Fatality/HBoxContainer" unique_id=261057431]
+layout_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="UI/Fatality/HBoxContainer" unique_id=800640447]
+layout_mode = 2
+
+[node name="TextureRect4" type="TextureRect" parent="UI/Fatality/HBoxContainer" unique_id=1862832473]
+layout_mode = 2
+
+[node name="Objets" type="Node2D" parent="." unique_id=1949115989]
+script = ExtResource("16_mhlw8")
+
+[node name="Players" type="Node2D" parent="." unique_id=977354285]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="Players" unique_id=940354045 groups=["players"]]
+position = Vector2(528, 508)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("2_f41gw")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Players/CharacterBody2D" unique_id=644800376]
+position = Vector2(2, 14)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_whgob")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Players/CharacterBody2D" unique_id=397159643]
+position = Vector2(3, -13)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("4_njktm")
+animation = &"dead"
+
+[node name="FightTriggerArea" type="Area2D" parent="Players/CharacterBody2D" unique_id=1830907144]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Players/CharacterBody2D/FightTriggerArea" unique_id=1999419430]
+position = Vector2(3, -17)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_k0wah")
+
+[node name="Dead" type="Sprite2D" parent="Players/CharacterBody2D" unique_id=1182727653]
+visible = false
+modulate = Color(1, 1, 1, 0.39215687)
+position = Vector2(-1.999999, -10.999996)
+scale = Vector2(0.4492041, 0.4492041)
+texture = ExtResource("10_nigha")
+
+[node name="CharacterBody2D2" type="CharacterBody2D" parent="Players" unique_id=897108905 groups=["players"]]
+position = Vector2(1363, 518)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("2_f41gw")
+player_id = 2
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Players/CharacterBody2D2" unique_id=2006684600]
+position = Vector2(21, 2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_2r1nu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Players/CharacterBody2D2" unique_id=1459927747]
+position = Vector2(23, -25)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("5_53mpi")
+animation = &"dead"
+
+[node name="FightTriggerArea" type="Area2D" parent="Players/CharacterBody2D2" unique_id=1607691314]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Players/CharacterBody2D2/FightTriggerArea" unique_id=1741119754]
+position = Vector2(22, -27)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_r2671")
+
+[node name="Dead" type="Sprite2D" parent="Players/CharacterBody2D2" unique_id=1998126408]
+visible = false
+modulate = Color(1, 1, 1, 0.39215687)
+position = Vector2(16.999947, -18.999998)
+scale = Vector2(0.44633988, 0.43303576)
+texture = ExtResource("11_lggby")
+
+[node name="Respawn" type="Node2D" parent="." unique_id=1850856722]
+
+[node name="Marker2D" type="Marker2D" parent="Respawn" unique_id=1340299763 groups=["respawn"]]
+position = Vector2(433, 376)
+
+[node name="Marker2D2" type="Marker2D" parent="Respawn" unique_id=1047257095 groups=["respawn"]]
+position = Vector2(939, 586)
+
+[node name="Marker2D3" type="Marker2D" parent="Respawn" unique_id=960692317 groups=["respawn"]]
+position = Vector2(1497, 417)
+
+[node name="Marker2D4" type="Marker2D" parent="Respawn" unique_id=1052268067 groups=["respawn"]]
+position = Vector2(646, -115)
+
+[node name="Marker2D5" type="Marker2D" parent="Respawn" unique_id=1085962635 groups=["respawn"]]
+position = Vector2(1588, -527)
+
+[node name="Marker2D6" type="Marker2D" parent="Respawn" unique_id=545612769 groups=["respawn"]]
+position = Vector2(1298, -96)
+
+[node name="Marker2D7" type="Marker2D" parent="Respawn" unique_id=1846729131 groups=["respawn"]]
+position = Vector2(904, -150)
+
+[node name="RespawnArea" type="Area2D" parent="Respawn" unique_id=2041925086]
+position = Vector2(-1082, 1003)
+script = ExtResource("11_k0wah")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Respawn/RespawnArea" unique_id=161044035]
+position = Vector2(2027, 170)
+shape = SubResource("RectangleShape2D_r2671")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1662665608 node_paths=PackedStringArray("player_1", "player_2")]
+position = Vector2(960, 400)
+zoom = Vector2(0.5, 0.5)
+limit_left = -429
+limit_top = -1384
+limit_right = 2103
+limit_bottom = 950
+script = ExtResource("2_y6p77")
+player_1 = NodePath("../Players/CharacterBody2D")
+player_2 = NodePath("../Players/CharacterBody2D2")
+max_zoom = 1.0
+
+[node name="FightEffectSprite" type="AnimatedSprite2D" parent="." unique_id=428435969]
+visible = false
+top_level = true
+position = Vector2(585, 560)
+scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("7_53mpi")
+animation = &"fight"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=355590328]
+stream = ExtResource("17_5qvwh")
+autoplay = true
+parameters/looping = true
+
+[connection signal="body_entered" from="Build/Tejas" to="Build/Tejas" method="_on_body_entered"]
+[connection signal="body_exited" from="Build/Tejas" to="Build/Tejas" method="_on_body_exited"]
+[connection signal="body_entered" from="Build/Techo" to="Build/Techo" method="_on_body_entered"]
+[connection signal="body_exited" from="Build/Techo" to="Build/Techo" method="_on_body_exited"]
+[connection signal="body_entered" from="Build/Tanque" to="Build/Tanque" method="_on_body_entered"]
+[connection signal="body_exited" from="Build/Tanque" to="Build/Tanque" method="_on_body_exited"]
+[connection signal="body_entered" from="Players/CharacterBody2D/FightTriggerArea" to="Players/CharacterBody2D" method="_on_fight_trigger_area_body_entered"]
+[connection signal="body_entered" from="Players/CharacterBody2D2/FightTriggerArea" to="Players/CharacterBody2D2" method="_on_fight_trigger_area_body_entered"]
+[connection signal="body_entered" from="Respawn/RespawnArea" to="Respawn/RespawnArea" method="_on_body_entered"]

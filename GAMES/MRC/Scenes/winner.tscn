@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://cka3m5bwjnqqv"]
+
+[ext_resource type="Script" uid="uid://8t8oiftfgjna" path="res://GAMES/MRC/Scenes/winner.gd" id="1_dtg64"]
+[ext_resource type="Texture2D" uid="uid://ch4qwnhwcldo6" path="res://GAMES/MRC/Assets/Menu/Gemini_Generated_Image_dmvq27dmvq27dmvq.png" id="2_yfl3x"]
+[ext_resource type="Texture2D" uid="uid://dpftg2agg6ulv" path="res://GAMES/MRC/Assets/Menu/winner.png" id="3_3xgi2"]
+[ext_resource type="SpriteFrames" uid="uid://bfw268c0espm0" path="res://GAMES/MRC/Scenes/cats/blaqui.tres" id="4_6yqg0"]
+[ext_resource type="FontFile" uid="uid://cn1pduy0hqljw" path="res://GAMES/MRC/Assets/fonts/beatstreet.ttf" id="5_hcd3l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hcd3l"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.73333335)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2oaab"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 5
+
+[node name="winner" type="Control" unique_id=106505332]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dtg64")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=398539569]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -373.0
+offset_top = -154.0
+offset_right = 443.0
+offset_bottom = 302.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_yfl3x")
+
+[node name="Winner" type="Sprite2D" parent="." unique_id=1761833930]
+position = Vector2(882, 550)
+scale = Vector2(2, 2)
+texture = ExtResource("3_3xgi2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1549932839]
+position = Vector2(1047, 599)
+sprite_frames = ExtResource("4_6yqg0")
+animation = &"select"
+frame_progress = 0.7231953
+
+[node name="Label" type="Label" parent="." unique_id=234510440]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -336.0
+offset_top = 325.0
+offset_right = 336.0
+offset_bottom = 455.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("5_hcd3l")
+theme_override_font_sizes/font_size = 100
+text = "WINNER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Exit" type="Button" parent="." unique_id=1146517071]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -235.0
+offset_right = 150.0
+offset_bottom = -115.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("5_hcd3l")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_hcd3l")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2oaab")
+text = "CONTINUAR"
+icon_alignment = 1
+
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]

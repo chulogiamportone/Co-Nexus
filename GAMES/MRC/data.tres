@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3 uid="uid://bh71xeu8djsvu"]
+
+[ext_resource type="Script" uid="uid://bpm5a04g6i2jn" path="res://NEXUS/minigame_data.gd" id="1_1rgpi"]
+[ext_resource type="Texture2D" uid="uid://cs6axhealqtte" path="res://GAMES/MRC/Scenes/cats/screenshot.png" id="1_samgv"]
+[ext_resource type="PackedScene" uid="uid://barstyoqjyl8d" path="res://GAMES/MRC/Scenes/menu.tscn" id="2_ofwrm"]
+[ext_resource type="Texture2D" uid="uid://df8o8u0nlnei1" path="res://GAMES/MRC/Scenes/cats/icon.png" id="3_aa7kq"]
+
+[resource]
+script = ExtResource("1_1rgpi")
+title = "Midnight Rumble Cats"
+player_count = "2"
+description = "Un juego de peleas, en los techos, entre GATOS? es la pelea mas tierna del mundo."
+creators = "Profesor Julian Giamportone.
+Profesora Nicole Busto"
+game_scene = ExtResource("2_ofwrm")
+icon = ExtResource("3_aa7kq")
+captura = ExtResource("1_samgv")
+metadata/_custom_type_script = "uid://bpm5a04g6i2jn"

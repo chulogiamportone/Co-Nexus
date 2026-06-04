@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ddvyixgprvpg0"]
+
+[ext_resource type="Shader" uid="uid://cn2hf5o4glv8b" path="res://NEXUS/Scenes/player/model/materials/face_mat.gdshader" id="1_oonsq"]
+
+[resource]
+render_priority = 2
+shader = ExtResource("1_oonsq")
+shader_parameter/intensity = 3.0
+shader_parameter/eye_color = Color(1, 1, 0, 1)
+shader_parameter/background_color = Color(0.56988204, 0.56988215, 0, 1)
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+shader_parameter/screen_red_offset = Vector2(0, 0)
+shader_parameter/screen_green_offset = Vector2(0, 0)
+shader_parameter/screen_blue_offset = Vector2(0, 0)
+shader_parameter/pixel_size = 0.1

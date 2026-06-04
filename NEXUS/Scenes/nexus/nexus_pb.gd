@@ -105,7 +105,7 @@ func _on_jugador_entra(body: Node3D, datos: DatosFama) -> void:
 		description.text= datos.descripcion
 		# Ejemplo conceptual: UILayer.mostrar_info(datos.titulo, datos.descripcion)
 
-func _on_jugador_sale(body: Node3D, datos: DatosFama) -> void:
+func _on_jugador_sale(body: Node3D, _datos: DatosFama) -> void:
 	if body.name == "Player":
 		# Aquí debes ocultar el UI
 		text.visible=false

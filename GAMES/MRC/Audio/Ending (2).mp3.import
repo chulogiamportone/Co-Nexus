@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cd2fou4w5u2sp"
+path="res://.godot/imported/Ending (2).mp3-2e882ddf71be266e0696a0c68ecb3d57.mp3str"
+
+[deps]
+
+source_file="res://GAMES/MRC/Audio/Ending (2).mp3"
+dest_files=["res://.godot/imported/Ending (2).mp3-2e882ddf71be266e0696a0c68ecb3d57.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://b3vad1w8k51je"]
+
+[ext_resource type="Script" uid="uid://baed37mrnpom5" path="res://NEXUS/Scenes/intro/intro.gd" id="1_w2rxk"]
+[ext_resource type="VideoStream" uid="uid://crs1yr0ymst6m" path="res://Assets/video/final2.ogv" id="2_w2rxk"]
+[ext_resource type="FontFile" uid="uid://bk8uljoguswn1" path="res://GAMES/HBR/assets/ThaleahFat.ttf" id="3_wbwts"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbwts"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rfe1s"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ivh3"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.19015771, 0.22267076, 0.2985791, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="Intro" type="Control" unique_id=1022896759]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_w2rxk")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1067363059]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_w2rxk")
+autoplay = true
+
+[node name="Button" type="Button" parent="." unique_id=342125370]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -223.0
+offset_top = -183.0
+offset_right = -73.0
+offset_bottom = -83.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("3_wbwts")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_wbwts")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rfe1s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6ivh3")
+text = "SKIP
+"
+
+[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
